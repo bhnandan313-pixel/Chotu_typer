@@ -1,0 +1,6 @@
+{
+  "name": "ChotuType",
+  "description": "Real-time voice-to-text typing studio and Kotlin Android project builder integrating zhu-j-faceonlive/Chotu-TTS for sub-1 MB ONNX voice readback.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
