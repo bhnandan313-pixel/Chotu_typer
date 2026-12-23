@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">ChotuType</string>
+    <string name="ime_name">ChotuType Voice Keyboard</string>
+    <string name="ime_subtype_en">English (Voice Typing)</string>
+</resources>

@@ -1,0 +1,1 @@
+Copy chotu_tts_int8_all.onnx and voices/*.bin from https://github.com/zhu-j-faceonlive/Chotu-TTS into this folder.
