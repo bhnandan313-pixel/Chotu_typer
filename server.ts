@@ -54,6 +54,31 @@ function extractErrorMessage(err: unknown): { status: number; message: string } 
 
 async function startServer() {
   const app = express();
+  const allowedOrigins = new Set([
+    "https://localhost",
+    "http://localhost",
+    "capacitor://localhost",
+    ...(process.env.CORS_ORIGINS ?? "")
+      .split(",")
+      .map((origin) => origin.trim())
+      .filter(Boolean),
+  ]);
+
+  app.use((req, res, next) => {
+    const origin = req.header("Origin");
+    if (origin && allowedOrigins.has(origin)) {
+      res.setHeader("Access-Control-Allow-Origin", origin);
+      res.setHeader("Vary", "Origin");
+      res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
+      res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+    }
+    if (req.method === "OPTIONS") {
+      res.sendStatus(204);
+      return;
+    }
+    next();
+  });
+
   app.use(express.json({ limit: "15mb" }));
 
   // Unary TTS preview endpoint backed by gemini-3.8-flash-lite-tts (returns WAV base64)

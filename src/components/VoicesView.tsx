@@ -8,6 +8,7 @@ import {
   MODEL_VARIANTS,
   getVoiceById,
 } from "../data/chotuConfig";
+import { apiUrl } from "../data/api";
 
 interface VoicesViewProps {
   config: KotlinProjectConfig;
@@ -55,7 +56,7 @@ export function VoicesView({ config, onChange }: VoicesViewProps) {
         ? `${base.previewStyle}. Blend weighting: ${primaryPct}% ${primary.name}, ${secondaryPct}% ${secondary.name}.`
         : base.previewStyle;
 
-      const resp = await fetch("/api/tts", {
+      const resp = await fetch(apiUrl("/api/tts"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

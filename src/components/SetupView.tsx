@@ -1,4 +1,6 @@
+import { useState } from "react";
 import { ExternalLink, FolderDown } from "lucide-react";
+import { getApiBaseUrl, saveApiBaseUrl } from "../data/api";
 import {
   KotlinProjectConfig,
   getModelVariantSpec,
@@ -11,6 +13,7 @@ interface SetupViewProps {
 }
 
 export function SetupView({ config }: SetupViewProps) {
+  const [apiBaseUrl, setApiBaseUrl] = useState(getApiBaseUrl);
   const modelSpec = getModelVariantSpec(config.modelVariant);
   const primary = getVoiceById(config.primaryVoiceId);
   const secondary = getVoiceById(config.secondaryVoiceId);
@@ -75,6 +78,33 @@ export function SetupView({ config }: SetupViewProps) {
           </button>
         </div>
       </div>
+
+      <section className="rounded-xl border border-slate-200 bg-white p-6">
+        <div className="max-w-2xl">
+          <h2 className="font-display text-lg font-semibold text-slate-900">Gemini API server</h2>
+          <p className="mt-1 text-sm leading-relaxed text-slate-600">
+            The APK needs your deployed ChotuType server for Gemini live transcription and voice previews.
+            Enter its HTTPS origin; the server must have GEMINI_API_KEY configured. This URL is saved on this device.
+          </p>
+          <label className="mt-4 block text-xs font-medium text-slate-700" htmlFor="api-base-url">
+            Server URL
+          </label>
+          <input
+            id="api-base-url"
+            type="url"
+            inputMode="url"
+            autoCapitalize="none"
+            autoCorrect="off"
+            value={apiBaseUrl}
+            onChange={(event) => {
+              setApiBaseUrl(event.target.value);
+              saveApiBaseUrl(event.target.value);
+            }}
+            placeholder="https://your-chotutype-server.example.com"
+            className="mt-1 min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 outline-none focus:border-teal-700 focus:ring-2 focus:ring-teal-700/15"
+          />
+        </div>
+      </section>
 
       {/* Minimalist inline SVG pipeline diagram */}
       <section className="rounded-xl border border-slate-200 bg-white p-6">

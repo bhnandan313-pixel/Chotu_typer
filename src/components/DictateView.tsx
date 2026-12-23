@@ -17,6 +17,7 @@ import {
   getModelVariantSpec,
   getVoiceById,
 } from "../data/chotuConfig";
+import { apiUrl, transcriptionWebSocketUrl } from "../data/api";
 import { AudioMeter } from "./AudioMeter";
 
 type TranscriptionEngine = "gemini-live" | "browser";
@@ -297,10 +298,7 @@ export function DictateView({
       });
       mediaStreamRef.current = stream;
 
-      const protocol = window.location.protocol === "https:" ? "wss:" : "ws:";
-      const ws = new WebSocket(
-        `${protocol}//${window.location.host}/ws/transcribe?lang=${encodeURIComponent(config.languageTag)}`,
-      );
+      const ws = new WebSocket(transcriptionWebSocketUrl(config.languageTag));
       wsRef.current = ws;
 
       const audioCtx = new AudioContext();
@@ -397,7 +395,7 @@ export function DictateView({
 
     try {
       const dominant = config.blendRatio <= 50 ? primaryVoice : secondaryVoice;
-      const resp = await fetch("/api/tts", {
+      const resp = await fetch(apiUrl("/api/tts"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
